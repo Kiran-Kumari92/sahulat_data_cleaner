@@ -1,0 +1,146 @@
+{
+  "dataset": "bookings_messy.csv",
+  "generated_at": "2026-12-06T07:46:33",
+  "summary": {
+    "records_before": 8133,
+    "records_after": 8073,
+    "duplicates_removed": 60,
+    "missing_before": 149,
+    "missing_after": 178,
+    "missing_by_column_before": {
+      "booking_id": 0,
+      "customer_id": 0,
+      "provider_id": 0,
+      "service_id": 0,
+      "area": 0,
+      "booked_at": 0,
+      "scheduled_for": 0,
+      "status": 0,
+      "quoted_price_pkr": 149,
+      "channel": 0
+    },
+    "missing_by_column_after": {
+      "booking_id": 0,
+      "customer_id": 0,
+      "provider_id": 0,
+      "service_id": 0,
+      "area": 0,
+      "booked_at": 0,
+      "scheduled_for": 0,
+      "status": 0,
+      "quoted_price_pkr": 178,
+      "channel": 0
+    },
+    "values_standardized": 483,
+    "invalid_values_flagged": 30,
+    "orphan_rows_flagged": 26,
+    "records_with_flags": 202,
+    "records_without_flags": 7871,
+    "issues_before": {
+      "duplicate_rows": 60,
+      "missing_values": 149,
+      "non_iso_dates": 402,
+      "invalid_dates": 0,
+      "price_issues": {
+        "negative": 20,
+        "placeholder": 10,
+        "non_numeric": 0,
+        "text_amount": 0
+      },
+      "inconsistent_text": 81,
+      "orphan_customer_ids": 26
+    },
+    "issues_after": {
+      "duplicate_rows": 0,
+      "missing_values": 178,
+      "non_iso_dates": 0,
+      "invalid_dates": 0,
+      "price_issues": {
+        "negative": 0,
+        "placeholder": 0,
+        "non_numeric": 0,
+        "text_amount": 0
+      },
+      "inconsistent_text": 0,
+      "orphan_customer_ids": 25
+    },
+    "issue_total_before": 599,
+    "issue_total_after": 25,
+    "operations_run": [
+      "text",
+      "area",
+      "dates",
+      "prices",
+      "missing",
+      "duplicates"
+    ],
+    "operations_performed": 6
+  },
+  "cleaning_log": [
+    {
+      "operation": "Normalize text & categories",
+      "key": "text",
+      "records_affected": 81,
+      "outcome": "corrected",
+      "detail": "Trimmed whitespace; standardized status / city / payment-method spellings."
+    },
+    {
+      "operation": "Standardize area names",
+      "key": "area",
+      "records_affected": 0,
+      "outcome": "corrected",
+      "detail": "Mapped area spellings, case and spacing to canonical names (dictionary-based)."
+    },
+    {
+      "operation": "Normalize dates to YYYY-MM-DD",
+      "key": "dates",
+      "records_affected": 402,
+      "outcome": "corrected",
+      "detail": "Converted to YYYY-MM-DD (day-first for slash dates)."
+    },
+    {
+      "operation": "Clean price / amount columns",
+      "key": "prices",
+      "records_affected": 0,
+      "outcome": "corrected",
+      "detail": "Removed 'PKR'/commas; stored valid amounts as plain numbers."
+    },
+    {
+      "operation": "Clean price / amount columns",
+      "key": "prices",
+      "records_affected": 30,
+      "outcome": "flagged_unresolved",
+      "detail": "Negative, placeholder (9,999,999) or non-numeric prices set to blank (unknown); real prices are NOT invented."
+    },
+    {
+      "operation": "Handle missing values (flag, never fabricate)",
+      "key": "missing",
+      "records_affected": 179,
+      "outcome": "flagged_unresolved",
+      "detail": "Rows containing a blank value; kept as missing (never guessed). Price/email gaps are marked in dq_flags."
+    },
+    {
+      "operation": "orphan",
+      "key": "orphan",
+      "records_affected": 26,
+      "outcome": "flagged_unresolved",
+      "detail": "customer_id not found in the customers file; rows kept but flagged."
+    },
+    {
+      "operation": "Remove duplicate records",
+      "key": "duplicates",
+      "records_affected": 60,
+      "outcome": "removed",
+      "detail": "Exact duplicate rows removed (first occurrence kept)."
+    }
+  ],
+  "insights": [
+    "8,133 raw records became 8,073 after removing 60 duplicate rows.",
+    "Detected issues fell from 599 to 25; 202 records still carry a data-quality flag (kept, not guessed).",
+    "Median valid price is PKR 3,550 (range 100 to 24,940) across 7,895 priced records.",
+    "Korangi has the most records (799, 9.9% of the data).",
+    "Most common status: Completed (50.6%).",
+    "26 bookings reference customer IDs that do not exist in the customers file."
+  ],
+  "note": "Synthetic Sahulat competition data. Flagged values were kept as missing, never fabricated."
+}

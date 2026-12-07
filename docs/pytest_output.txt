@@ -1,0 +1,23 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /usr/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/claude/sahulat_data_cleaner
+plugins: platformdirs-4.13.0, anyio-4.16.0
+collecting ... collected 13 items
+
+tests/test_cleaner.py::TestNormalData::test_normal_records PASSED        [  7%]
+tests/test_cleaner.py::TestNormalData::test_real_starter_file_and_original_untouched PASSED [ 15%]
+tests/test_cleaner.py::TestInvalidData::test_duplicate_removed PASSED    [ 23%]
+tests/test_cleaner.py::TestInvalidData::test_invalid_values_flagged_not_invented PASSED [ 30%]
+tests/test_cleaner.py::TestInvalidData::test_parsers PASSED              [ 38%]
+tests/test_cleaner.py::TestInvalidData::test_text_amount_and_date_converted PASSED [ 46%]
+tests/test_cleaner.py::TestEdgeCases::test_charts_real_data PASSED       [ 53%]
+tests/test_cleaner.py::TestEdgeCases::test_charts_with_no_usable_columns PASSED [ 61%]
+tests/test_cleaner.py::TestEdgeCases::test_empty_file PASSED             [ 69%]
+tests/test_cleaner.py::TestEdgeCases::test_export_failure_gives_clear_error PASSED [ 76%]
+tests/test_cleaner.py::TestEdgeCases::test_headers_only PASSED           [ 84%]
+tests/test_cleaner.py::TestEdgeCases::test_missing_file PASSED           [ 92%]
+tests/test_cleaner.py::TestEdgeCases::test_unexpected_columns_still_clean PASSED [100%]
+
+---------------------- generated xml file: /tmp/junit.xml ----------------------
+============================= 13 passed in 11.65s ==============================

@@ -1,0 +1,20 @@
+flowchart TD
+    A([START]) --> B[Load CSV: upload in dashboard or path in text menu]
+    B --> C{File valid?<br/>exists, readable, not empty, has columns}
+    C -- No --> E1[Show clear error message] --> B
+    C -- Yes --> D[Inspect dataset: shape, dtypes, missing, duplicates]
+    D --> F[Detect data-quality problems per column role]
+    F --> G[User selects cleaning operations]
+    G --> H[Apply operations on a COPY of the original]
+    H --> H1[Text and category normalization]
+    H1 --> H2[Area standardization]
+    H2 --> H3[Date normalization to YYYY-MM-DD]
+    H3 --> H4[Price cleaning: invalid becomes missing and flagged]
+    H4 --> H5[Missing-value flagging]
+    H5 --> H6[Duplicate removal]
+    H6 --> I[Before-and-after comparison and dq_flags]
+    I --> J[Charts and auto-generated insights]
+    J --> K{Chart or export error?}
+    K -- Yes --> E2[Show error, keep results] --> J
+    K -- No --> L[Export cleaned CSV, JSON report, summary CSV, PNG charts, ZIP]
+    L --> M([END])

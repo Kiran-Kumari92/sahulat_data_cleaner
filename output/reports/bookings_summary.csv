@@ -1,0 +1,13 @@
+metric,value
+Records before,8133
+Records after,8073
+Duplicates removed,60
+Values standardized/corrected,483
+Invalid values flagged (set to missing),30
+Orphan customer IDs flagged,26
+Missing values before,149
+Missing values after,178
+Records with a data-quality flag,202
+Records with no flags,7871
+Detected issues before,599
+Detected issues after,25
